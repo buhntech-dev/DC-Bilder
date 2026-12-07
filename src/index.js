@@ -6,6 +6,7 @@ const {
 const { createServerPlan } = require("./ai");
 const { createMinecraftPreset, createProfiMinePreset } = require("./minecraft-preset");
 const { createRobloxFeuerwehrPreset } = require("./roblox-feuerwehr-preset");
+const { createFamGamePreset } = require("./fam-game-preset");
 const { buildWebsiteHtml } = require("./website");
 const { applyServerPlan, resetActiveBuilds, cancelActiveBuilds } = require("./discord-builder");
 const { joinSupportVoice } = require("./support-voice");
@@ -413,7 +414,7 @@ client.on("interactionCreate", async interaction => {
       }
     }
 
-    const ownerOnly = ["build", "minecraft", "profimine", "robloxfeuerwehr", "plan", "website", "server-leeren", "backup", "backup-wiederherstellen", "papierkorb"].includes(interaction.commandName);
+    const ownerOnly = ["build", "minecraft", "profimine", "robloxfeuerwehr", "fam", "plan", "website", "server-leeren", "backup", "backup-wiederherstellen", "papierkorb"].includes(interaction.commandName);
     if (ownerOnly && !isOwner(interaction)) return interaction.editReply({ content: "Nur der konfigurierte Besitzer darf Serverstrukturen erstellen." });
     if (interaction.commandName === "backup") {
       try {
@@ -699,11 +700,14 @@ client.on("interactionCreate", async interaction => {
     try {
       const isMinecraft = interaction.commandName === "minecraft";
       const isProfiMine = interaction.commandName === "profimine";
+      const isFamGame = interaction.commandName === "fam" && interaction.options.getSubcommand() === "game";
       const plan = isMinecraft
         ? createMinecraftPreset()
         : isProfiMine
           ? createProfiMinePreset()
-          : await createServerPlan(interaction.options.getString("prompt", true));
+          : isFamGame
+            ? createFamGamePreset()
+            : await createServerPlan(interaction.options.getString("prompt", true));
       if (interaction.commandName === "plan") return interaction.editReply({ embeds: [planEmbed(plan)] });
 
       // Ein eigener Eintrag pro Vorschau erlaubt beliebig viele nacheinander erstellte Vorlagen.
@@ -726,7 +730,7 @@ client.on("interactionCreate", async interaction => {
       return interaction.editReply({
         content: (isMinecraft || isProfiMine)
           ? (isProfiMine ? "Prüfe ProfiMine Ultimate und bestätige den Neuaufbau." : "Prüfe den Minecraft-Aufbau und bestätige den Neuaufbau.")
-          : "Dein Serverplan ist fertig. Prüfe ihn und bestätige die Umsetzung:",
+          : (isFamGame ? "Prüfe die Fam-Game-Struktur. Bestehende Kanäle und Rollen bleiben erhalten." : "Dein Serverplan ist fertig. Prüfe ihn und bestätige die Umsetzung:"),
         embeds: [planEmbed(plan, isMinecraft)], components: [row]
       });
     } catch (error) {
