@@ -18,6 +18,10 @@ const commands = [
     .setName("profimine")
     .setDescription("Erstellt ProfiMine Ultimate mit erweitertem Minecraft-Discord"),
   new SlashCommandBuilder()
+    .setName("fam")
+    .setDescription("Fam Game – Roblox-Familienspiel Discord-System")
+    .addSubcommand(sub => sub.setName("game").setDescription("Erstellt die Fam-Game-Discord-Struktur, ohne bestehende Kanäle zu löschen")),
+  new SlashCommandBuilder()
     .setName("robloxfeuerwehr")
     .setDescription("Erstellt einen kompletten Discord für Roblox Feuerwehr RP")
     .addStringOption(option => option.setName("servername").setDescription("Name deines Feuerwehr-Servers").setRequired(true).setMaxLength(80)),
@@ -102,7 +106,7 @@ async function main() {
   const rest = new REST({ version: "10" }).setToken(DISCORD_TOKEN);
   // Globale Slash-Befehle: erscheinen auf jedem Server, auf dem der Bot installiert ist.
   await rest.put(Routes.applicationCommands(CLIENT_ID), { body: commands });
-  console.log("Globale Slash-Befehle registriert: /build, /plan, /minecraft, /profimine, /robloxfeuerwehr, /website und Verwaltung (für alle Server, auf denen der Bot installiert ist).");
+  console.log("Globale Slash-Befehle registriert: /build, /plan, /minecraft, /profimine, /robloxfeuerwehr, /fam game, /website und Verwaltung (für alle Server, auf denen der Bot installiert ist).");
 }
 main().catch(error => {
   console.error(error);
