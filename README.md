@@ -85,8 +85,7 @@ Der Bot enthält einen eigenen Serveraufbau für das Roblox-Familienspiel. Im Di
 Der Aufbau enthält die angeforderten Kategorien und Kanäle:
 - 📢 Informationen: Willkommen, Regeln, Ankündigungen, Spiel-Updates, Server-Status
 - 👨‍👩‍👧‍👦 Community: Chat, Bilder/Videos, Fragen, Ideen
-- 🏡 Roblox-Spiel: News, Bugs, Spielersuche, Familien/J
-obs
+- 🏡 Roblox-Spiel: News, Bugs, Spielersuche, Familien und Jobs
 - 🎫 Support: Tickets, Spiel-Probleme, Account-Hilfe
 - 👑 Team: Team-Chat, Moderation, Bot-Logs, Update-Logs
 - 🔊 Lobby, Familien-Runde und Team-Besprechung
