@@ -14,8 +14,9 @@ if (failed) process.exit(1);
 
 const { createMinecraftPreset, createProfiMinePreset } = require("../src/minecraft-preset");
 const { createRobloxFeuerwehrPreset } = require("../src/roblox-feuerwehr-preset");
+const { createFamGamePreset } = require("../src/fam-game-preset");
 const { PRESETS } = require("../src/extra-presets");
-for (const [name, preset] of [["Minecraft", createMinecraftPreset()], ["ProfiMine", createProfiMinePreset()], ["RobloxFeuerwehr", createRobloxFeuerwehrPreset()], ...Object.entries(PRESETS).map(([name, factory]) => [name, factory()])]) {
+for (const [name, preset] of [["Minecraft", createMinecraftPreset()], ["ProfiMine", createProfiMinePreset()], ["RobloxFeuerwehr", createRobloxFeuerwehrPreset()], ["FamGame", createFamGamePreset()], ...Object.entries(PRESETS).map(([name, factory]) => [name, factory()])]) {
   if (!Array.isArray(preset.roles) || !Array.isArray(preset.categories)) throw new Error(name + ": Rollen/Kategorien fehlen.");
   const roleNames = preset.roles.map(role => String(role.name).toLowerCase());
   if (new Set(roleNames).size !== roleNames.length) throw new Error(name + ": doppelte Rollennamen.");
@@ -27,7 +28,7 @@ for (const [name, preset] of [["Minecraft", createMinecraftPreset()], ["ProfiMin
   }
   if (preset.roles.length > 250 || preset.categories.length + channels.length > 500) throw new Error(name + ": Discord-Limit überschritten.");
   if (!preset.roles.some(role => role.name === "Owner")) throw new Error(name + ": Owner-Rolle fehlt.");
-  if (name === "Minecraft" && !preset.roles.some(role => role.name === "Test Support")) throw new Error("Minecraft: Test Support-Rolle fehlt.");
+  if (name === "FamGame") {\n    for (const required of ["Owner", "Administrator", "Moderator", "Supporter", "VIP", "Premium", "Spieler", "Bots"]) if (!roleNames.includes(required.toLowerCase())) throw new Error("FamGame: Rolle fehlt: " + required);\n    for (const required of ["willkommen", "regeln", "ankündigungen", "spiel-updates", "server-status", "familien-und-jobs", "tickets", "account-hilfe", "Team-Besprechung".toLowerCase()]) if (!channels.some(channel => channel.name.toLowerCase().includes(required))) throw new Error("FamGame: Kanal fehlt: " + required);\n  }\n  if (name === "Minecraft" && !preset.roles.some(role => role.name === "Test Support")) throw new Error("Minecraft: Test Support-Rolle fehlt.");
   if (name === "RobloxFeuerwehr") {
     const names = preset.roles.map(role => role.name);
     const channels = preset.categories.flatMap(category => category.channels);
