@@ -77,3 +77,22 @@ npm run check
 - Wenn ein Token versehentlich veröffentlicht wurde, sofort im jeweiligen Portal zurücksetzen.
 - Die Bot-Rolle muss über allen Rollen stehen, die der Bot verwalten soll.
 - Der Bot kann nur Server verwalten, zu denen er eingeladen wurde und auf denen er ausreichende Berechtigungen besitzt.
+
+## Roblox Fam Game – `/fam game`
+
+Der Bot enthält einen eigenen Serveraufbau für das Roblox-Familienspiel. Im Discord-Server den Slash-Befehl `/fam game` auswählen, die Vorschau prüfen und erst danach **Server jetzt erstellen** bestätigen.
+
+Der Aufbau enthält die angeforderten Kategorien und Kanäle:
+- 📢 Informationen: Willkommen, Regeln, Ankündigungen, Spiel-Updates, Server-Status
+- 👨‍👩‍👧‍👦 Community: Chat, Bilder/Videos, Fragen, Ideen
+- 🏡 Roblox-Spiel: News, Bugs, Spielersuche, Familien/J
+obs
+- 🎫 Support: Tickets, Spiel-Probleme, Account-Hilfe
+- 👑 Team: Team-Chat, Moderation, Bot-Logs, Update-Logs
+- 🔊 Lobby, Familien-Runde und Team-Besprechung
+
+Rollen: Owner, Administrator, Moderator, Supporter, VIP, Premium, Spieler und Bots.
+
+**Sicherheitsverhalten:** `/fam game` ist nur für den konfigurierten Bot-Owner bzw. den Discord-Serverinhaber verfügbar. Es wird additiv aufgebaut und löscht keine vorhandenen Kanäle oder Rollen. Die Bot-Rolle benötigt mindestens Rollen verwalten, Kanäle verwalten und Nachrichten senden. Der Bot muss in der Rollenliste über den Rollen stehen, die er verwalten soll.
+
+**Wichtig zum Roblox-Link:** Der Serveraufbau allein verbindet noch keine Roblox-Konten und liest auch keine privaten Roblox-Spielerdaten aus. Dafür muss im Roblox-Spiel ein serverseitiges HTTPS-Bridge-Script mit einem geheimen API-Schlüssel eingerichtet werden. Geheimnisse gehören ausschließlich in die Bot-Hosting-Variablen, nicht in GitHub. Eine Website-Verbindung und GitHub-Deployment-Automation sind separate Integrationen und werden durch `/fam game` nicht automatisch eingerichtet.
